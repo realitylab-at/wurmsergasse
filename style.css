@@ -1,0 +1,242 @@
+/* Layout angelehnt an die bisherige WordPress-Seite. Farben und Schriften über Variablen – für das Redesign aus Miro hier anpassen. */
+:root {
+  --farbe-akzent: #ea4814;
+  --farbe-text: #1a1a1a;
+  --farbe-hintergrund: #fff;
+  --farbe-grau: #f2f2f2;
+  --farbe-linie: #e2e2e2;
+  --farbe-fuss: #000;
+  /* Original: NeuzeitGrotesk (lizenzpflichtig) – ähnliche Systemschriften als Ersatz */
+  --schrift: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --breite: 760px;
+  --breite-weit: 1100px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--schrift); color: var(--farbe-text); background: var(--farbe-hintergrund); line-height: 1.65; font-size: 17px; }
+img { max-width: 100%; height: auto; }
+a { color: var(--farbe-text); text-decoration-color: var(--farbe-akzent); text-underline-offset: 3px; }
+a:hover { color: var(--farbe-akzent); }
+h1, h2, h3, h4 { line-height: 1.25; }
+
+/* Titelbild */
+.titelbild { position: relative; min-height: min(56vw, 620px); background: var(--farbe-akzent) center / cover no-repeat; }
+.titel-text { position: absolute; left: 6vw; top: 8%; }
+.titel-text h2, .titel-text h3 { display: inline-block; margin: 0 0 .5rem; background: #fff; color: #000; padding: .2rem .7rem; border-radius: 6px; }
+.titel-text h2 { font-size: clamp(1.5rem, 4vw, 2.8rem); }
+.titel-text h3 { font-size: clamp(.8rem, 1.5vw, 1rem); display: table; }
+
+/* Menüleiste */
+.kopf { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .9rem max(16px, 6vw); background: #fff; border-bottom: 1px solid var(--farbe-linie); flex-wrap: wrap; }
+.logo img { height: 26px; width: auto; display: block; }
+.kopf nav ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.kopf nav a { color: #444; text-decoration: none; font-size: .9rem; }
+.kopf nav a:hover { color: var(--farbe-akzent); }
+#menu-toggle, .burger { display: none; }
+
+/* Sektionen der Startseite: volle Breite, Inhalt zentriert */
+.sektion { padding: 4rem 16px; text-align: center; scroll-margin-top: 60px; }
+.hg-grau { background: var(--farbe-grau); }
+.innen { max-width: var(--breite); margin: 0 auto; }
+.sektion h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; }
+.sektion .innen > h2:first-child { margin-top: 0; }
+.sektion-detailinfo img { max-width: 90px; display: block; margin: 0 auto; }
+.sektion-downloads p { margin: .4rem 0; }
+
+/* Aufklapper (Callouts) */
+details.aufklapp { background: #ececec; margin: .5rem 0; text-align: center; }
+details.aufklapp > summary { list-style: none; cursor: pointer; padding: .7rem 2.5rem; font-weight: 700; font-size: .95rem; position: relative; }
+details.aufklapp > summary::-webkit-details-marker { display: none; }
+details.aufklapp > summary::before { content: "+"; position: absolute; left: 1rem; }
+details.aufklapp[open] > summary::before { content: "–"; }
+details.aufklapp > div { background: #fff; border: 1px solid #ececec; padding: .5rem 1rem; font-size: 1.05rem; }
+
+/* Neuigkeiten-Karten (wie ein Blog) */
+.sektion-neuigkeiten .innen { max-width: var(--breite-weit); }
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; text-align: left; margin-top: 1.5rem; }
+.karte { display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; text-decoration: none;
+  color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .15s, box-shadow .15s; }
+.karte:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.12); color: inherit; }
+.karte-bild { aspect-ratio: 16 / 10; background: #fff center / cover no-repeat; border-bottom: 1px solid var(--farbe-linie); }
+.karte-text { padding: 1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.karte time, .beitrag time { font-size: .8rem; color: #777; }
+.karte h3 { margin: .3rem 0 .5rem; font-size: 1.15rem; }
+.karte p { margin: 0 0 1rem; font-size: .95rem; color: #444; }
+.weiter { margin-top: auto; color: var(--farbe-akzent); font-weight: 700; font-size: .9rem; }
+
+/* Team-Raster */
+.sektion-team-section .innen { max-width: var(--breite-weit); }
+.raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; margin-top: 2rem; }
+.kachel { display: flex; flex-direction: column; align-items: center; font-size: .8rem; }
+.kachel p { margin: 0; order: 1; }
+.kachel p:has(img) { order: 0; height: 120px; display: flex; align-items: center; justify-content: center; }
+.kachel img { max-height: 120px; max-width: 150px; }
+.kachel h4 { order: 2; margin: .8rem 0 .2rem; font-size: .9rem; }
+.kachel p:not(:has(img)) { order: 3; color: #555; }
+
+/* Unterseiten */
+main.inhalt { max-width: var(--breite); margin: 0 auto; padding: 1rem 16px 3rem; }
+.beitrag { padding: 1.5rem 0; }
+.beitrag h1 { margin-top: .3rem; }
+.zurueck { font-size: .9rem; }
+
+/* FAQ-Seite: Suche, Themen-Chips, offene Kategorien, aufklappbare Fragen */
+.neu { background: var(--farbe-akzent); color: #fff; font-size: .75rem; padding: .1rem .4rem; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.faq-werkzeuge { position: sticky; top: 56px; z-index: 5; background: var(--farbe-hintergrund); padding: .75rem 0; }
+#faq-suche { width: 100%; font: inherit; font-size: 1.05rem; padding: .8rem 1rem; border: 2px solid #ccc; border-radius: 10px; }
+#faq-suche:focus { outline: none; border-color: var(--farbe-akzent); }
+.chips { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 0 .25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chip { flex: 0 0 auto; min-height: 44px; padding: .5rem 1rem; border: 1px solid #ccc; border-radius: 22px;
+  background: var(--farbe-grau); font: inherit; font-size: .95rem; cursor: pointer; white-space: nowrap; }
+.chip.aktiv { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: #fff; }
+.treffer { margin: .25rem 0 0; font-size: .9rem; color: #666; min-height: 1.2em; }
+.faq-neu { background: var(--farbe-grau); border-left: 4px solid var(--farbe-akzent); padding: .5rem 1rem; border-radius: 6px; margin: 1rem 0; }
+.faq-kategorie { scroll-margin-top: 200px; }
+.faq-kategorie > h2 { margin-top: 2.5rem; padding-bottom: .4rem; border-bottom: 3px solid var(--farbe-akzent); font-size: 1.35rem; }
+details.frage { border-bottom: 1px solid var(--farbe-linie); scroll-margin-top: 200px; }
+details.frage > summary { list-style: none; display: flex; gap: .75rem; align-items: flex-start; min-height: 44px;
+  padding: .9rem 0; font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+details.frage > summary::-webkit-details-marker { display: none; }
+details.frage > summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--farbe-akzent); }
+details.frage[open] > summary::after { content: "–"; }
+.antwort { padding: 0 0 1rem; }
+.meta { font-size: .85rem; color: #777; }
+.nicht-gefunden { font-size: .9rem; color: #666; margin-top: 1rem; }
+.leer { padding: 2rem 0; font-size: 1.1rem; }
+
+/* Fußzeile */
+.fuss { background: var(--farbe-fuss); color: #ddd; padding: 3rem 16px 1.5rem; font-size: .85rem; text-align: center; }
+.fuss > * { max-width: var(--breite-weit); margin-left: auto; margin-right: auto; }
+.fuss h5 { color: #fff; font-size: .9rem; margin: 0 0 .5rem; }
+.fuss a { color: #ddd; }
+.fuss img { max-height: 44px; width: auto; display: inline-block; margin: 1.5rem .8rem 0; vertical-align: middle; }
+.fuss ul { list-style: none; padding: 0; display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+
+/* Platzhalter für Kontakt / späteren Chat */
+.hilfe-button { position: fixed; right: 16px; bottom: 16px; z-index: 20; background: var(--farbe-akzent); color: #fff;
+  border-radius: 28px; padding: .8rem 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.hilfe-button:hover { color: #fff; }
+
+/* Handy */
+@media (max-width: 800px) {
+  .raster { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .burger { display: block; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+  .kopf nav { display: none; width: 100%; }
+  #menu-toggle:checked ~ nav { display: block; }
+  .kopf nav ul { flex-direction: column; gap: .2rem; }
+  .kopf nav a { display: block; padding: .6rem 0; font-size: 1rem; }
+  .sektion { padding: 2.5rem 16px; }
+  .titelbild { min-height: 0; aspect-ratio: 16 / 10; background-size: cover; background-position: 60% center; }
+  .titel-text h2 { font-size: 1.3rem; }
+  .titel-text { left: 16px; top: 6%; }
+  .hilfe-button { padding: .6rem 1rem; font-size: .9rem; }
+}
+
+/* Kompakte Abschnitte (Detailinfo, Downloads): Links als Buttons nebeneinander */
+.layout-kompakt { padding: 2.5rem 16px; }
+.layout-kompakt + .layout-kompakt { padding-top: 0; }
+.layout-kompakt .innen { max-width: var(--breite-weit); }
+.layout-kompakt h2 { margin-bottom: .5rem; }
+.layout-kompakt p { max-width: var(--breite); margin: 0 auto 1rem; }
+.layout-kompakt ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.layout-kompakt li a { display: inline-block; min-height: 44px; padding: .6rem 1.1rem; background: #fff; border: 1px solid var(--farbe-linie);
+  border-radius: 22px; text-decoration: none; font-size: .95rem; }
+.layout-kompakt li a:hover { border-color: var(--farbe-akzent); }
+.sektion-downloads li a::before { content: "↓ "; color: var(--farbe-akzent); font-weight: 700; }
+
+/* FAQ als Abschnitt im Onepager */
+.layout-faq { text-align: left; }
+.layout-faq > .innen > h2, .layout-faq > .innen > p { text-align: center; }
+.layout-faq h3 { font-size: 1.2rem; }
+.faq-kategorie > h3 { margin-top: 2.5rem; padding-bottom: .4rem; border-bottom: 3px solid var(--farbe-akzent); }
+.faq-neu h3 { margin: .5rem 0; }
+details.faq-neu > summary { cursor: pointer; font-weight: 700; padding: .4rem 0; min-height: 44px; display: flex; align-items: center; }
+
+/* Maßnahmen-Grafik mit Hotspots und Legende */
+.layout-massnahmen .innen { max-width: var(--breite-weit); }
+.axo-wrap { position: relative; margin: 1.5rem 0 0; }
+.axo-wrap svg.axo { width: 100%; height: auto; display: block; }
+.hotspot { cursor: pointer; outline: none; }
+.hotspot .punkt { transition: r .15s, fill .15s; }
+.hotspot:hover .punkt, .hotspot:focus .punkt, .hotspot.aktiv .punkt { r: 22; fill: var(--farbe-text); }
+.axo-info { position: absolute; z-index: 4; width: min(340px, 80%); background: #fff; border: 1px solid var(--farbe-text);
+  border-radius: 10px; padding: .9rem 1rem .6rem 3.2rem; text-align: left; font-size: .9rem; box-shadow: 0 6px 18px rgba(0,0,0,.15); pointer-events: none; }
+.axo-info .nr, .legende .nr { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem;
+  border-radius: 50%; background: var(--farbe-akzent); color: #fff; font-weight: 700; font-size: .95rem; flex: 0 0 auto; }
+.axo-info .nr { position: absolute; left: .8rem; top: .8rem; }
+.axo-info h4, .legende h4 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.axo-info p, .legende p { margin: 0 0 .45rem; }
+.vorteil strong { color: var(--farbe-akzent); }
+.legende-titel { margin-top: 2.5rem; font-size: 1.35rem; }
+.legende { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; text-align: left; }
+.legende li { display: flex; gap: .9rem; padding: 1rem; border-radius: 10px; background: var(--farbe-grau); transition: background .2s, box-shadow .2s; scroll-margin-top: 80px; }
+.legende li.aktiv { background: #fff; box-shadow: 0 0 0 2px var(--farbe-akzent); }
+@media (max-width: 800px) {
+  .legende { grid-template-columns: 1fr; }
+  .axo-wrap svg.axo { width: 130%; margin-left: -15%; }
+  .axo-wrap { overflow: hidden; }
+}
+@media (max-width: 800px) {
+  .hotspot .punkt { r: 26; }
+  .hotspot:hover .punkt, .hotspot.aktiv .punkt { r: 30; }
+  .hotspot text { font-size: 26px; dominant-baseline: middle; transform: translateY(-6px); transform-box: fill-box; }
+}
+
+/* ---- Layout Nov. 2026 ---- */
+.titelzeile { text-align: center; padding: 1.4rem 16px .6rem; }
+.titelzeile h1 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 800; }
+.karte { min-height: 0; }
+.karte-text { padding: 1.3rem 1.4rem 1.2rem; }
+.alle-link { margin: 1.4rem 0 0; font-weight: 700; font-size: 1.05rem; }
+.alle-link a { text-decoration-thickness: 2px; }
+/* „Worum geht´s?“ und Maßnahmen-Grafik als ein Block */
+.sektion-basisinfo { padding-bottom: 1.5rem; }
+.sektion-massnahmen { padding-top: 0; }
+.sektion-massnahmen > .innen { max-width: 860px; border-top: 1px solid var(--farbe-linie); padding-top: 2.2rem; }
+
+/* ---- Zeitplan (waagrecht, verschiebbar) ---- */
+.layout-zeitplan > .innen { max-width: none; }
+.layout-zeitplan > .innen > h2, .layout-zeitplan > .innen > p { max-width: var(--breite); margin-left: auto; margin-right: auto; }
+.zp-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; font-size: .85rem; color: #555; }
+.zp-legende span::before { content: ""; display: inline-block; width: 22px; height: 10px; border-radius: 5px; margin-right: .4rem; vertical-align: middle; }
+.l-erledigt::before { background: #cfcfcf; }
+.l-geplant::before { background: var(--farbe-akzent); }
+.l-vorauss::before { border: 2px dashed var(--farbe-akzent); height: 6px !important; }
+.l-stand::before { display: none !important; }
+.zp-scroll { overflow-x: auto; overflow-y: hidden; margin: 1rem -16px 0; padding: 0 0 .6rem; -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--farbe-akzent) var(--farbe-grau); outline: none; }
+.zp { position: relative; text-align: left; }
+.zp-kopf { position: relative; height: 54px; border-bottom: 2px solid var(--farbe-text); }
+.zp-jahr { position: absolute; top: 2px; font-weight: 800; font-size: .95rem; padding-left: 6px; border-left: 2px solid var(--farbe-text); height: 52px; }
+.zp-monat { position: absolute; top: 28px; height: 24px; font-size: .75rem; color: #555; text-align: center; border-left: 1px solid var(--farbe-linie); }
+.zp-monat.detail { font-size: .85rem; color: var(--farbe-text); background: #fff5ed; }
+.zp-monat.pause { background: repeating-linear-gradient(135deg, #f2f2f2 0 6px, #fff 6px 12px); color: #777; font-style: italic; }
+.zp-monat.aktuell { background: var(--farbe-akzent); color: #fff; font-weight: 700; }
+.zp-zeile { position: relative; border-bottom: 1px solid var(--farbe-linie); }
+.zp-name { position: sticky; left: 0; z-index: 3; width: 160px; height: 100%; display: flex; align-items: center; padding-left: 16px;
+  font-weight: 800; background: linear-gradient(90deg, #fff 85%, rgba(255,255,255,0)); }
+.zp-balken, .zp-punkt { position: absolute; height: 30px; display: flex; align-items: center; font-size: .82rem; white-space: nowrap; cursor: default; }
+.zp-balken { background: var(--farbe-akzent); color: #fff; border-radius: 15px; padding: 0 10px; font-weight: 600; overflow: visible; }
+.zp-balken span { position: sticky; left: 172px; }
+.zp-balken.erledigt { background: #cfcfcf; color: var(--farbe-text); }
+.zp-balken.voraussichtlich { background: #fff; color: var(--farbe-text); border: 2px dashed var(--farbe-akzent); }
+.zp-punkt { gap: 6px; transform: translateX(-8px); }
+.zp-punkt i { width: 16px; height: 16px; border-radius: 50%; background: var(--farbe-akzent); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--farbe-akzent); flex: 0 0 auto; }
+.zp-punkt.erledigt i { background: #cfcfcf; box-shadow: 0 0 0 1px #aaa; }
+.zp-punkt.voraussichtlich i { background: #fff; box-shadow: 0 0 0 2px var(--farbe-akzent); }
+.zp-punkt span { font-weight: 600; }
+.zp-balken:focus, .zp-punkt:focus { outline: 2px solid var(--farbe-text); outline-offset: 2px; }
+.zp-heute { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--farbe-akzent); z-index: 2; pointer-events: none; }
+.zp-heute span { position: absolute; top: -2px; left: 4px; background: var(--farbe-akzent); color: #fff; font-size: .7rem; font-weight: 700;
+  padding: 1px 6px; border-radius: 8px; }
+.zp-nav { display: flex; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.zp-nav button { min-width: 44px; min-height: 40px; border: 1px solid var(--farbe-linie); background: #fff; border-radius: 20px; font: inherit; cursor: pointer; padding: 0 1rem; }
+.zp-nav button:hover { border-color: var(--farbe-akzent); }
+@media (max-width: 700px) {
+  .zp-name { width: 110px; font-size: .85rem; }
+}
